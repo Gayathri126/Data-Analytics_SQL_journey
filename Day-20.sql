@@ -1,0 +1,46 @@
+create database index_practice;
+use index_practice;
+CREATE TABLE employees (
+    employee_id INT PRIMARY KEY,
+    employee_name VARCHAR(100),
+    email VARCHAR(100),
+    department VARCHAR(50),
+    city VARCHAR(50),
+    salary DECIMAL(10,2)
+);
+INSERT INTO employees VALUES
+(101, 'Rahul', 'rahul@gmail.com', 'Java', 'Hyderabad', 50000),
+(102, 'Priya', 'priya@gmail.com', 'Python', 'Vizag', 60000),
+(103, 'Kiran', 'kiran@gmail.com', 'Java', 'Hyderabad', 45000),
+(104, 'Sneha', 'sneha@gmail.com', 'Testing', 'Bangalore', 55000),
+(105, 'Arjun', 'arjun@gmail.com', 'Java', 'Chennai', 70000),
+(106, 'Divya', 'divya@gmail.com', 'Python', 'Hyderabad', 65000),
+(107, 'Manoj', 'manoj@gmail.com', 'Testing', 'Vizag', 40000),
+(108, 'Anjali', 'anjali@gmail.com', 'Java', 'Bangalore', 75000),
+(109, 'Ravi', 'ravi@gmail.com', 'Python', 'Chennai', 52000),
+(110, 'Suresh', 'suresh@gmail.com', 'Testing', 'Hyderabad', 48000);
+
+select*from employees;
+show index from employees;
+
+create index idx_department
+on employees(department);
+
+select* from employees where department='java';
+
+CREATE UNIQUE INDEX IDX_EMAIL
+ON EMPLOYEES(EMAIL);
+
+SELECT * FROM EMPLOYEES WHERE EMAIL='RAHUL@GMAIL.COM';
+
+CREATE INDEX IDX_DEPT_CITY
+ON EMPLOYEES(DEPARTMENT,CITY);
+SELECT *FROM EMPLOYEES
+WHERE DEPARTMENT='JAVA' AND CITY='HYDERABAD';
+
+CREATE INDEX IDX_SALARY
+ON EMPLOYEES(SALARY);
+
+DROP INDEX IDX_DEPARTMENT ON EMPLOYEES;
+
+
